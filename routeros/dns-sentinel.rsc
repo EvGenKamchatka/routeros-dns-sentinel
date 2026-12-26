@@ -22,12 +22,6 @@
   :if ($ipReachable = 0) do={
     :if ([/ping 9.9.9.9 count=1] > 0) do={ :set ipReachable 1 }
   }
-  :if ($ipReachable = 0) do={
-    :set dnsSentinelProbeStatus "UPLINK"
-    :set dnsSentinelProbeReason "no active default route and no IP probe response"
-    :return
-  }
-
   :local suffix [:rndstr length=12 from="abcdefghijklmnopqrstuvwxyz0123456789"]
   :local firstName ($suffix . ".8.8.8.8.nip.io")
   :local secondName ($suffix . ".1.1.1.1.sslip.io")
@@ -47,12 +41,17 @@
   :local firstAnswer ""
   :do { :set firstAnswer [:resolve $firstName] } on-error={ :set firstAnswer "ERROR" }
   :if ($firstAnswer = "ERROR") do={
-    :if ($tlsRecent) do={
-      :set dnsSentinelProbeStatus "TLS"
-      :set dnsSentinelProbeReason "DoH TLS or certificate error during fresh resolution"
+    :if ($ipReachable = 0) do={
+      :set dnsSentinelProbeStatus "UPLINK"
+      :set dnsSentinelProbeReason "fresh DNS probe and IP probe failed"
     } else={
-      :set dnsSentinelProbeStatus "TIMEOUT"
-      :set dnsSentinelProbeReason "fresh NOERROR probe failed"
+      :if ($tlsRecent) do={
+        :set dnsSentinelProbeStatus "TLS"
+        :set dnsSentinelProbeReason "DoH TLS or certificate error during fresh resolution"
+      } else={
+        :set dnsSentinelProbeStatus "TIMEOUT"
+        :set dnsSentinelProbeReason "fresh NOERROR probe failed"
+      }
     }
     :return
   }

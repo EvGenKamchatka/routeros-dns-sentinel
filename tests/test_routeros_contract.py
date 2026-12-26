@@ -65,6 +65,12 @@ class RouterOSContractTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, self.text)
 
+    def test_uplink_requires_dns_failure_not_only_icmp_loss(self):
+        self.assertNotIn("no active default route and no IP probe response", self.text)
+        error_branch = self.text.split(':if ($firstAnswer = "ERROR") do={', 1)[1].split(":return", 1)[0]
+        self.assertIn("$ipReachable = 0", error_branch)
+        self.assertIn("UPLINK", error_branch)
+
     def test_probe_does_not_use_fwd_or_static_names(self):
         probe = self.text.split(":local dnsSentinelProbe do=", 1)[1].split(":local dnsSentinelApplyStage do=", 1)[0]
         for name in ("youtube.com", "t.me", "dns.google", "cloudflare-dns.com"):

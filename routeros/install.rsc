@@ -25,6 +25,8 @@ $dnsSentinelPreflight
 
   /system script add name="dns-sentinel" source=[/file get dns-sentinel.rsc contents]
   /system scheduler add name="dns-sentinel" start-time=00:00:00 interval=1m on-event="/system script run dns-sentinel"
+  /ip dns set use-doh-server="https://dns.google/dns-query" verify-doh-cert=yes
+  :if ([/ip dns get use-doh-server] != "https://dns.google/dns-query") do={ :error "Google DoH readback failed" }
 
   :if ([:len [/system scheduler find where name="dns-sentinel"]] != 1) do={ :error "dns-sentinel scheduler readback failed" }
   :if ([/system scheduler get $launcherId disabled] != yes) do={ :error "previous watchdog was not disabled" }

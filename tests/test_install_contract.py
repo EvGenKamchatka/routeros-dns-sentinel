@@ -64,6 +64,10 @@ class InstallContractTests(unittest.TestCase):
         self.assertNotIn("raw.githubusercontent.com", self.install)
         self.assertNotIn("forward-to=", self.install)
 
+    def test_install_activates_google_doh(self):
+        self.assertIn('use-doh-server="https://dns.google/dns-query" verify-doh-cert=yes', self.install)
+        self.assertIn("Google DoH readback failed", self.install)
+
     def test_rollback_restores_original_and_removes_only_test_tag(self):
         for value in (
             "use-doh-server=$originalUseDoh",

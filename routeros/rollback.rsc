@@ -16,8 +16,8 @@
 :if (($activeDoh != "") and ($activeDoh != "https://dns.google/dns-query") and ($activeDoh != "https://cloudflare-dns.com/dns-query")) do={
   :error "unknown active DoH; inspect partial state before retry"
 }
-:local activeServers [/ip dns get servers]
-:if (($activeDoh = "") and ($activeServers != "1.1.1.1") and ($activeServers != "9.9.9.9") and ($activeServers != "77.88.8.8,77.88.8.1") and ($activeServers != $originalServers)) do={
+:local activeServers [:tostr [/ip dns get servers]]
+:if (($activeDoh = "") and ($activeServers != "1.1.1.1") and ($activeServers != "9.9.9.9") and ($activeServers != "77.88.8.8;77.88.8.1") and ($activeServers != [:replace $originalServers "," ";"])) do={
   :error "unknown plain DNS state; inspect partial state before retry"
 }
 :if ([:len [/ip dns static find where comment=$testTag]] > 2) do={ :error "too many testTag records; inspect partial state before retry" }
@@ -46,7 +46,7 @@
   /system scheduler set $launcherId disabled=$originalWatchdogDisabled
 
   :if ([/ip dns get use-doh-server] != $originalUseDoh) do={ :error "original DoH readback failed" }
-  :if ([/ip dns get servers] != $originalServers) do={ :error "original servers readback failed" }
+  :if ([:tostr [/ip dns get servers]] != [:replace $originalServers "," ";"]) do={ :error "original servers readback failed" }
   :if ([/ip dns get verify-doh-cert] != $originalVerifyDoh) do={ :error "original certificate verification readback failed" }
   :if ([:len [/ip dns static find where comment=$testTag]] != 0) do={ :error "testTag records remain after rollback" }
   :if ([/system scheduler get $launcherId disabled] != $originalWatchdogDisabled) do={ :error "previous watchdog state was not restored" }

@@ -60,6 +60,12 @@ class InstallContractTests(unittest.TestCase):
         self.assertIn("cloudflareRecords] > 2", self.preflight)
         self.assertIn('!= "1.0.0.1"', self.preflight)
 
+    def test_server_comparisons_normalize_array_and_delimiter(self):
+        self.assertIn("[:tostr [/ip dns get servers]]", self.preflight)
+        self.assertIn("[:tostr [/ip dns get servers]]", self.rollback)
+        self.assertIn('[:replace $originalServers "," ";"]', self.preflight)
+        self.assertIn('[:replace $originalServers "," ";"]', self.rollback)
+
     def test_install_uses_uploaded_sources_and_preserves_ca(self):
         self.assertIn("/file get dns-sentinel.rsc contents", self.install)
         self.assertIn("/file get ca-update.rsc contents", self.install)

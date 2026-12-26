@@ -19,7 +19,7 @@
   :if ([/system device-mode get fetch] != yes) do={ :error "fetch is disabled by device-mode" }
   :if ([/system ntp client get enabled] != yes) do={ :error "NTP is disabled" }
   :if ([/system ntp client get status] != "synchronized") do={ :error "NTP is not synchronized" }
-  :if ([/ip dns get servers] != $originalServers) do={ :error "originalServers does not match the router" }
+  :if ([:tostr [/ip dns get servers]] != [:replace $originalServers "," ";"]) do={ :error "originalServers does not match the router" }
   :if ([/ip dns get use-doh-server] != $originalUseDoh) do={ :error "originalUseDoh does not match the router" }
   :if ([/ip dns get verify-doh-cert] != $originalVerifyDoh) do={ :error "originalVerifyDoh does not match the router" }
 

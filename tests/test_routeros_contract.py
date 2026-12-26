@@ -33,6 +33,10 @@ class RouterOSContractTests(unittest.TestCase):
         self.assertIn("/ip dns get use-doh-server", self.text)
         self.assertIn("/ip dns get servers", self.text)
 
+    def test_server_readback_uses_string_conversion(self):
+        self.assertIn("[:tostr [/ip dns get servers]]", self.text)
+        self.assertIn("77.88.8.8;77.88.8.1", self.text)
+
     def test_probe_is_fresh_and_checks_payload(self):
         self.assertIn(":rndstr", self.text)
         self.assertIn(".8.8.8.8.nip.io", self.text)

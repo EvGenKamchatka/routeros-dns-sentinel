@@ -106,15 +106,15 @@
     } else={
       :if ($stage = "PLAIN_CLOUDFLARE") do={
         /ip dns set use-doh-server="" servers="1.1.1.1"
-        :if (([/ip dns get use-doh-server] != "") or ([/ip dns get servers] != "1.1.1.1")) do={ :error "Cloudflare plain readback failed" }
+        :if (([/ip dns get use-doh-server] != "") or ([:tostr [/ip dns get servers]] != "1.1.1.1")) do={ :error "Cloudflare plain readback failed" }
       } else={
         :if ($stage = "PLAIN_QUAD9") do={
           /ip dns set use-doh-server="" servers="9.9.9.9"
-          :if (([/ip dns get use-doh-server] != "") or ([/ip dns get servers] != "9.9.9.9")) do={ :error "Quad9 plain readback failed" }
+          :if (([/ip dns get use-doh-server] != "") or ([:tostr [/ip dns get servers]] != "9.9.9.9")) do={ :error "Quad9 plain readback failed" }
         } else={
           :if ($stage = "PLAIN_YANDEX") do={
             /ip dns set use-doh-server="" servers="77.88.8.8,77.88.8.1"
-            :if (([/ip dns get use-doh-server] != "") or ([/ip dns get servers] != "77.88.8.8,77.88.8.1")) do={ :error "Yandex plain readback failed" }
+            :if (([/ip dns get use-doh-server] != "") or ([:tostr [/ip dns get servers]] != "77.88.8.8;77.88.8.1")) do={ :error "Yandex plain readback failed" }
           } else={
             :error "unknown DNS stage"
           }
@@ -145,13 +145,13 @@
   :if ([:typeof $dnsSentinelCloudflarePlainBlockedUntil] = "nothing") do={ :set dnsSentinelCloudflarePlainBlockedUntil 0s }
 
   :local activeDoh [/ip dns get use-doh-server]
-  :local activeServers [/ip dns get servers]
+  :local activeServers [:tostr [/ip dns get servers]]
   :local stage ""
   :if ($activeDoh = "https://dns.google/dns-query") do={ :set stage "GOOGLE_DOH" }
   :if ($activeDoh = "https://cloudflare-dns.com/dns-query") do={ :set stage "CLOUDFLARE_DOH" }
   :if (($activeDoh = "") and ($activeServers = "1.1.1.1")) do={ :set stage "PLAIN_CLOUDFLARE" }
   :if (($activeDoh = "") and ($activeServers = "9.9.9.9")) do={ :set stage "PLAIN_QUAD9" }
-  :if (($activeDoh = "") and ($activeServers = "77.88.8.8,77.88.8.1")) do={ :set stage "PLAIN_YANDEX" }
+  :if (($activeDoh = "") and ($activeServers = "77.88.8.8;77.88.8.1")) do={ :set stage "PLAIN_YANDEX" }
   :if ($stage = "") do={ :error "actual DNS configuration is not a supported stage; inspect before retry" }
 
   $dnsSentinelProbe

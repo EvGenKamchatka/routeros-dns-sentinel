@@ -23,6 +23,11 @@ class RouterOSContractTests(unittest.TestCase):
         ):
             self.assertIn(name, self.text)
 
+    def test_function_calls_use_brackets(self):
+        self.assertIn("[$dnsSentinelProbe]", self.text)
+        self.assertIn("[$dnsSentinelApplyStage", self.text)
+        self.assertIn("[$dnsSentinelMain]", self.text)
+
     def test_has_exact_five_stage_configurations(self):
         self.assertIn('use-doh-server="https://dns.google/dns-query"', self.text)
         self.assertIn('use-doh-server="https://cloudflare-dns.com/dns-query"', self.text)

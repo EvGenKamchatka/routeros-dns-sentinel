@@ -6,7 +6,7 @@
 :global existingWatchdogName
 :global testTag
 
-$dnsSentinelPreflight
+[$dnsSentinelPreflight]
 :local launcherId [:pick [/system scheduler find where name=$existingWatchdogName] 0]
 :do {
   /system scheduler set $launcherId disabled=yes

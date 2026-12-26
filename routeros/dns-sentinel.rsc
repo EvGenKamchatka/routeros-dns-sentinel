@@ -154,7 +154,7 @@
   :if (($activeDoh = "") and ($activeServers = "77.88.8.8;77.88.8.1")) do={ :set stage "PLAIN_YANDEX" }
   :if ($stage = "") do={ :error "actual DNS configuration is not a supported stage; inspect before retry" }
 
-  $dnsSentinelProbe
+  [$dnsSentinelProbe]
   :log info ("dns-sentinel: " . $stage . " / " . $dnsSentinelProbeStatus . " / " . $dnsSentinelProbeReason)
   :if ($dnsSentinelProbeStatus = "UPLINK") do={ :return }
   :if (($nowUptime - $dnsSentinelLastChange) < 5m) do={ :return }
@@ -165,7 +165,7 @@
     :if ($recoveryDelay = 0s) do={ :set recoveryDelay 60m }
     :if (($stage != "GOOGLE_DOH") and (($nowUptime - $dnsSentinelStableSince) >= $recoveryDelay)) do={
       :set dnsSentinelRetryDelay $recoveryDelay
-      $dnsSentinelApplyStage "GOOGLE_DOH"
+      [$dnsSentinelApplyStage "GOOGLE_DOH"]
     } else={
       :if ($stage = "GOOGLE_DOH") do={ :set dnsSentinelRetryDelay 0s }
     }
@@ -198,11 +198,11 @@
       :set dnsSentinelRetryDelay 6h
     }
   }
-  $dnsSentinelApplyStage $nextStage
+  [$dnsSentinelApplyStage $nextStage]
 }
 
 :do {
-  $dnsSentinelMain
+  [$dnsSentinelMain]
 } on-error={
   :log error "dns-sentinel: probe or apply failed; inspect state before the next run"
 }

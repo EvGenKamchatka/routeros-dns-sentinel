@@ -1,0 +1,13 @@
+routeros/config.local.rsc
+profiles/local*.rsc
+snapshots/
+logs/
+.env
+*.backup
+*.key
+*.p12
+__pycache__/
+*.pyc
+.superpowers/
+.DS_Store
+Thumbs.db

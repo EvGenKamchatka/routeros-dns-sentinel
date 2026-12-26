@@ -4,7 +4,7 @@
 
 - Host unit/contract tests: доступны, команда `python -m unittest discover -s tests -v`.
 - Public-data scan: доступен, команда `python tools/check_public.py .`.
-- CHR x86 7.24.6: **NOT RUN**.
+- CHR x86 7.24.6: **BLOCKED** — изолированный образ CHR и гипервизор в текущей среде не найдены; действующие роутеры как стенд не использовались.
 - Физические `arm` 7.24.6/7.25: **NOT RUN**.
 - `arm64`: **NOT RUN**.
 

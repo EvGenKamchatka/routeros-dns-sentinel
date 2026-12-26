@@ -32,6 +32,10 @@ class RouterOSContractTests(unittest.TestCase):
         self.assertNotIn(":return\n", self.text)
         self.assertIn(':return ""', self.text)
 
+    def test_main_is_called_without_masking_error_wrapper(self):
+        self.assertNotIn("probe or apply failed", self.text)
+        self.assertIn("[$dnsSentinelMain]", self.text)
+
     def test_has_exact_five_stage_configurations(self):
         self.assertIn('use-doh-server="https://dns.google/dns-query"', self.text)
         self.assertIn('use-doh-server="https://cloudflare-dns.com/dns-query"', self.text)

@@ -193,8 +193,4 @@
   [$dnsSentinelApplyStage $nextStage]
 }
 
-:do {
-  [$dnsSentinelMain]
-} on-error={
-  :log error "dns-sentinel: probe or apply failed; inspect state before the next run"
-}
+[$dnsSentinelMain]

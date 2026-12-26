@@ -6,7 +6,7 @@
 :global dnsSentinelRetryDelay
 :global dnsSentinelCloudflarePlainBlockedUntil
 
-:local dnsSentinelProbe do={
+:global dnsSentinelProbe do={
   :global dnsSentinelProbeStatus
   :global dnsSentinelProbeReason
   :set dnsSentinelProbeStatus "TIMEOUT"
@@ -91,7 +91,7 @@
   :set dnsSentinelProbeReason "two fresh NOERROR answers and NXDOMAIN are correct"
 }
 
-:local dnsSentinelApplyStage do={
+:global dnsSentinelApplyStage do={
   :global dnsSentinelFailCount
   :global dnsSentinelLastChange
   :global dnsSentinelStableSince
@@ -128,7 +128,7 @@
   :log warning ("dns-sentinel: active stage changed to " . $stage)
 }
 
-:local dnsSentinelMain do={
+:global dnsSentinelMain do={
   :global dnsSentinelFailCount
   :global dnsSentinelLastChange
   :global dnsSentinelStableSince

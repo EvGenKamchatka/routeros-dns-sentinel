@@ -12,7 +12,7 @@ class RouterOSContractTests(unittest.TestCase):
 
     def test_defines_watchdog_functions_and_state(self):
         for name in ("dnsSentinelProbe", "dnsSentinelApplyStage", "dnsSentinelMain"):
-            self.assertIn(f":local {name} do=", self.text)
+            self.assertIn(f":global {name} do=", self.text)
         for name in (
             "dnsSentinelProbeStatus",
             "dnsSentinelProbeReason",
@@ -81,7 +81,7 @@ class RouterOSContractTests(unittest.TestCase):
         self.assertIn("UPLINK", error_branch)
 
     def test_probe_does_not_use_fwd_or_static_names(self):
-        probe = self.text.split(":local dnsSentinelProbe do=", 1)[1].split(":local dnsSentinelApplyStage do=", 1)[0]
+        probe = self.text.split(":global dnsSentinelProbe do=", 1)[1].split(":global dnsSentinelApplyStage do=", 1)[0]
         for name in ("youtube.com", "t.me", "dns.google", "cloudflare-dns.com"):
             self.assertNotIn(name, probe)
 

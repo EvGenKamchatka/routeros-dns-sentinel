@@ -56,6 +56,10 @@ class InstallContractTests(unittest.TestCase):
         for name in ("dns.google", "cloudflare-dns.com", "testTag"):
             self.assertIn(name, self.preflight)
 
+    def test_preflight_allows_two_cloudflare_bootstrap_addresses(self):
+        self.assertIn("cloudflareRecords] > 2", self.preflight)
+        self.assertIn('!= "1.0.0.1"', self.preflight)
+
     def test_install_uses_uploaded_sources_and_preserves_ca(self):
         self.assertIn("/file get dns-sentinel.rsc contents", self.install)
         self.assertIn("/file get ca-update.rsc contents", self.install)

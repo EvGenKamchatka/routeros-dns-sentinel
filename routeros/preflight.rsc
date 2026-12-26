@@ -37,9 +37,14 @@
     :if ([/ip dns static get [:pick $googleRecords 0] address] != "8.8.8.8") do={ :error "unexpected dns.google address" }
   }
   :local cloudflareRecords [/ip dns static find where name="cloudflare-dns.com"]
-  :if ([:len $cloudflareRecords] > 1) do={ :error "multiple cloudflare-dns.com records require review" }
-  :if ([:len $cloudflareRecords] = 1) do={
-    :if ([/ip dns static get [:pick $cloudflareRecords 0] address] != "1.1.1.1") do={ :error "unexpected cloudflare-dns.com address" }
+  :if ([:len $cloudflareRecords] > 2) do={ :error "multiple cloudflare-dns.com records require review" }
+  :if ([:len $cloudflareRecords] >= 1) do={
+    :local firstCloudflareAddress [/ip dns static get [:pick $cloudflareRecords 0] address]
+    :if (($firstCloudflareAddress != "1.1.1.1") and ($firstCloudflareAddress != "1.0.0.1")) do={ :error "unexpected cloudflare-dns.com address" }
+  }
+  :if ([:len $cloudflareRecords] = 2) do={
+    :local secondCloudflareAddress [/ip dns static get [:pick $cloudflareRecords 1] address]
+    :if (($secondCloudflareAddress != "1.1.1.1") and ($secondCloudflareAddress != "1.0.0.1")) do={ :error "unexpected second cloudflare-dns.com address" }
   }
 
   :local caScripts [/system script find where name="doh-ca-update"]

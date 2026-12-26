@@ -15,8 +15,7 @@
   :if ([:len [/ip route find where dst-address="0.0.0.0/0" and routing-table="main" and active]] = 0) do={
     :set dnsSentinelProbeStatus "UPLINK"
     :set dnsSentinelProbeReason "no active main default route"
-    :return
-  }
+    :return ""  }
   :local ipReachable 0
   :if ([/ping 1.1.1.1 count=1] > 0) do={ :set ipReachable 1 }
   :if ($ipReachable = 0) do={
@@ -53,13 +52,11 @@
         :set dnsSentinelProbeReason "fresh NOERROR probe failed"
       }
     }
-    :return
-  }
+    :return ""  }
   :if ($firstAnswer != "8.8.8.8") do={
     :set dnsSentinelProbeStatus "SUBSTITUTED"
     :set dnsSentinelProbeReason "nip.io answer differs from embedded address"
-    :return
-  }
+    :return ""  }
 
   :local secondAnswer ""
   :do { :set secondAnswer [:resolve $secondName] } on-error={ :set secondAnswer "ERROR" }
@@ -71,21 +68,18 @@
       :set dnsSentinelProbeStatus "TIMEOUT"
       :set dnsSentinelProbeReason "independent fresh NOERROR probe failed"
     }
-    :return
-  }
+    :return ""  }
   :if ($secondAnswer != "1.1.1.1") do={
     :set dnsSentinelProbeStatus "SUBSTITUTED"
     :set dnsSentinelProbeReason "sslip.io answer differs from embedded address"
-    :return
-  }
+    :return ""  }
 
   :local missingAnswer ""
   :do { :set missingAnswer [:resolve $missingName] } on-error={ :set missingAnswer "NXDOMAIN" }
   :if ($missingAnswer != "NXDOMAIN") do={
     :set dnsSentinelProbeStatus "SUBSTITUTED"
     :set dnsSentinelProbeReason "nonexistent name returned an address"
-    :return
-  }
+    :return ""  }
 
   :set dnsSentinelProbeStatus "OK"
   :set dnsSentinelProbeReason "two fresh NOERROR answers and NXDOMAIN are correct"
@@ -169,8 +163,7 @@
     } else={
       :if ($stage = "GOOGLE_DOH") do={ :set dnsSentinelRetryDelay 0s }
     }
-    :return
-  }
+    :return ""  }
 
   :set dnsSentinelFailCount ($dnsSentinelFailCount + 1)
   :if (($dnsSentinelProbeStatus = "SUBSTITUTED") and ($stage = "PLAIN_CLOUDFLARE")) do={
@@ -180,8 +173,7 @@
   :if ($stage = "PLAIN_YANDEX") do={
     :set dnsSentinelFailCount 3
     :log error "dns-sentinel: all DNS stages are unhealthy; staying on Yandex for the next check"
-    :return
-  }
+    :return ""  }
 
   :local nextStage ""
   :if ($stage = "GOOGLE_DOH") do={ :set nextStage "CLOUDFLARE_DOH" }

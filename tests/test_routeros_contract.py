@@ -28,6 +28,10 @@ class RouterOSContractTests(unittest.TestCase):
         self.assertIn("[$dnsSentinelApplyStage", self.text)
         self.assertIn("[$dnsSentinelMain]", self.text)
 
+    def test_returns_have_empty_string_value(self):
+        self.assertNotIn(":return\n", self.text)
+        self.assertIn(':return ""', self.text)
+
     def test_has_exact_five_stage_configurations(self):
         self.assertIn('use-doh-server="https://dns.google/dns-query"', self.text)
         self.assertIn('use-doh-server="https://cloudflare-dns.com/dns-query"', self.text)

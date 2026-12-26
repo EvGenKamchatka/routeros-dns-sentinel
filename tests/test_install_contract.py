@@ -67,6 +67,7 @@ class InstallContractTests(unittest.TestCase):
         self.assertIn("[:tostr [:toarray $originalServers]]", self.rollback)
 
     def test_install_calls_preflight_with_brackets(self):
+        self.assertIn(":global dnsSentinelPreflight do=", self.preflight)
         self.assertIn("[$dnsSentinelPreflight]", self.install)
 
     def test_install_uses_uploaded_sources_and_preserves_ca(self):
